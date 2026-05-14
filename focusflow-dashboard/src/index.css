@@ -1,0 +1,88 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply antialiased;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-[#0f172a]/80 backdrop-blur-2xl border border-white/10 rounded-[2rem] shadow-[0_20px_50px_rgba(0,0,0,0.3)];
+    @apply transition-all duration-500 hover:border-emerald-500/30;
+  }
+  
+  .glass-card-light {
+    @apply bg-white/90 backdrop-blur-2xl border border-slate-200/60 rounded-[2rem] shadow-[0_15px_35px_rgba(0,0,0,0.05)];
+    @apply transition-all duration-500 hover:border-emerald-500/40;
+  }
+
+  .glass-card-dark {
+    @apply bg-[#0f172a]/80 backdrop-blur-3xl border border-white/5 rounded-[2.5rem] shadow-[0_25px_60px_rgba(0,0,0,0.4)];
+    @apply transition-all duration-700 hover:border-emerald-500/20;
+  }
+
+  .premium-header {
+    @apply text-4xl md:text-5xl font-black tracking-tighter bg-gradient-to-br from-slate-900 to-slate-700 dark:from-white dark:to-slate-400 bg-clip-text text-transparent;
+  }
+
+  .nav-item {
+    @apply flex items-center gap-5 px-6 py-4 rounded-[1.25rem] transition-all duration-500 cursor-pointer relative overflow-hidden font-black uppercase tracking-[0.05em] text-[11px];
+  }
+
+  .nav-item-active {
+    @apply bg-gradient-to-br from-emerald-500 to-teal-600 text-white shadow-lg scale-[1.02] border border-white/10;
+  }
+
+  .nav-item-inactive {
+    @apply text-slate-500 dark:text-slate-500 hover:bg-white/5 hover:text-emerald-400 dark:hover:text-emerald-400 hover:pl-8;
+  }
+
+  .btn-premium {
+    @apply bg-white dark:bg-emerald-500 text-slate-900 dark:text-white px-8 py-5 rounded-3xl font-black uppercase tracking-[0.2em] text-[10px] shadow-2xl transition-all duration-500 hover:scale-105 active:scale-95 border border-white/10;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 4px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    @apply bg-emerald-500/10 rounded-full hover:bg-emerald-500/30;
+  }
+}
+
+/* Interactive Utilities */
+.hover-lift {
+  @apply transition-all duration-300 hover:-translate-y-1.5 hover:shadow-2xl;
+}
+
+.active-glow {
+  @apply relative after:absolute after:inset-0 after:bg-emerald-500/20 after:blur-xl after:opacity-0 hover:after:opacity-100 after:transition-opacity;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-emerald-500/20 rounded-full hover:bg-emerald-500/40 transition-colors;
+}
+
+/* Animations */
+@keyframes pulse-soft {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.8; transform: scale(0.98); }
+}
+
+.animate-pulse-soft {
+  animation: pulse-soft 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}

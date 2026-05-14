@@ -1,0 +1,11 @@
+/* App specific styles */
+.dashboard {
+  display: flex;
+  min-height: 100vh;
+}
+.dashboard-content {
+  padding: 20px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+}
